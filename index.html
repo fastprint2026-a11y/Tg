@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Scanner - Keterangan & Money Management</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="title">
+        <h1>Crypto Futures Scanner — PRO (Client)</h1>
+        <p class="subtitle">Scan Sekarang → hasil card per coin. Tombol: Chart | Keterangan | Money Management</p>
+      </div>
+      <div class="watermark"><a href="https://wa.me/6285231176597" target="_blank">Create by ZAIN.NET | WA:085231176597</a></div>
+    </header>
+
+    <main>
+      <section class="controls card">
+        <label>Timeframe
+          <select id="interval"><option>15m</option><option>30m</option><option selected>1h</option><option>4h</option><option>1d</option><option>1w</option></select>
+        </label>
+        <label>Top N USDT <input id="topN" type="number" value="200" min="50" max="1000"/></label>
+        <label>Ambil (take) <input id="take" type="number" value="20" min="1" max="200"/></label>
+        <label>Concurrency <input id="concurrency" type="number" value="6" min="1" max="16"/></label>
+        <div class="buttons">
+          <button id="startBtn" class="primary">Scan Sekarang</button>
+          <button id="stopBtn" class="muted">Stop</button>
+        </div>
+        <div id="status" class="status">Status: Ready</div>
+      </section>
+
+      <section id="results" class="results-area">
+        <!-- cards will be injected here -->
+      </section>
+
+      <section class="logs card">
+        <h3>Logs</h3>
+        <pre id="logs">-</pre>
+      </section>
+    </main>
+
+    <footer class="footer">Client-only • Semua perhitungan di browser • Jangan refresh saat scan • Selalu verifikasi manual sebelum trading</footer>
+  </div>
+
+  <!-- Modal Keterangan -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">✕</button>
+      <h3 id="modalTitle">Keterangan</h3>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal Money Management -->
+  <div id="mmModal" class="modal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" id="mmClose">✕</button>
+      <h3 id="mmTitle">Money Management</h3>
+      <div id="mmBody" class="modal-body"></div>
+    </div>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
